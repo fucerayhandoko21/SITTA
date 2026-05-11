@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA – Histori Transaksi Bahan Ajar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="historiPage">
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="dashboard.html" class="navbar-brand">
+      <div class="logo-icon">📚</div>
+      <span>Dashboard Aplikasi SITTA</span>
+    </a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="stok.html" class="nav-link">📦 Informasi Bahan Ajar</a></li>
+      <li class="nav-item"><a href="tracking.html" class="nav-link">🚚 Tracking Pengiriman</a></li>
+      <li class="nav-item dropdown">
+        <a href="#" class="nav-link dropdown-toggle">📊 Laporan</a>
+        <div class="dropdown-menu">
+          <a href="monitoring.html">📈 Monitoring Progress DO Bahan Ajar</a>
+          <a href="rekap.html">📋 Rekap Bahan Ajar</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="histori.html" class="nav-link active">🗂️ Histori Transaksi Bahan Ajar</a></li>
+    </ul>
+    <div class="navbar-right">
+      <span class="greeting-text" id="navGreeting"></span>
+      <div class="user-badge">
+        <div class="user-avatar" id="navAvatar">A</div>
+        <span id="navUserName">Pengguna</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">↩ Keluar</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="dashboard.html">Dashboard</a>
+      <span>›</span>
+      <span>Histori Transaksi</span>
+    </div>
+    <div class="page-title">🗂️ Histori Transaksi Bahan Ajar</div>
+    <div class="page-subtitle">Riwayat seluruh transaksi pemesanan bahan ajar UT-Daerah</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title"><div class="icon">📋</div>Semua Transaksi</div>
+      <div class="d-flex align-center gap-3 flex-wrap">
+        <div class="search-bar" style="min-width:200px">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="historiSearch" placeholder="Cari nama, ID, nomor DO...">
+        </div>
+        <select id="filterStatus" class="form-control" style="width:auto;padding:8px 12px;font-size:13px">
+          <option value="">Semua Status</option>
+          <option value="Terkirim">✅ Terkirim</option>
+          <option value="Dalam Pengiriman">🚚 Dalam Pengiriman</option>
+          <option value="Diproses">⏳ Diproses</option>
+          <option value="Pending">🕐 Pending</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>ID Transaksi</th>
+            <th>Tanggal</th>
+            <th>Mahasiswa</th>
+            <th>Paket</th>
+            <th style="text-align:center">Jml</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Nomor DO</th>
+          </tr>
+        </thead>
+        <tbody id="historiBody">
+          <tr>
+            <td colspan="8" style="text-align:center;padding:32px;color:var(--gray-400)">⏳ Memuat data...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

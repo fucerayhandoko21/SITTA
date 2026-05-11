@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA – Dashboard | Universitas Terbuka</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="dashboard.html" class="navbar-brand">
+      <div class="logo-icon">📚</div>
+      <span>Dashboard Aplikasi SITTA</span>
+    </a>
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a href="stok.html" class="nav-link">📦 Informasi Bahan Ajar</a>
+      </li>
+      <li class="nav-item">
+        <a href="tracking.html" class="nav-link">🚚 Tracking Pengiriman</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a href="#" class="nav-link dropdown-toggle active">📊 Laporan</a>
+        <div class="dropdown-menu">
+          <a href="monitoring.html">📈 Monitoring Progress DO Bahan Ajar</a>
+          <a href="rekap.html">📋 Rekap Bahan Ajar</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="histori.html" class="nav-link">🗂️ Histori Transaksi Bahan Ajar</a>
+      </li>
+    </ul>
+    <div class="navbar-right">
+      <span class="greeting-text" id="navGreeting"></span>
+      <div class="user-badge">
+        <div class="user-avatar" id="navAvatar">A</div>
+        <span id="navUserName">Pengguna</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">↩ Keluar</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-title">🏠 Dashboard</div>
+    <div class="page-subtitle" id="dashGreeting">Selamat datang di SITTA</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card gold">
+      <div class="stat-icon">📦</div>
+      <div class="stat-info">
+        <div class="stat-label">Total Stok Bahan Ajar</div>
+        <div class="stat-value" id="statTotalBahan">–</div>
+        <div class="stat-sub">Unit tersedia di gudang</div>
+      </div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-icon">🧾</div>
+      <div class="stat-info">
+        <div class="stat-label">Total Transaksi</div>
+        <div class="stat-value" id="statTotalTrx">–</div>
+        <div class="stat-sub">Semua periode</div>
+      </div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <div class="stat-label">Terkirim</div>
+        <div class="stat-value" id="statTerkirim">–</div>
+        <div class="stat-sub">Berhasil diterima</div>
+      </div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-info">
+        <div class="stat-label">Dalam Proses</div>
+        <div class="stat-value" id="statPending">–</div>
+        <div class="stat-sub">Menunggu / diproses</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Transaksi -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <div class="icon">🗂️</div>
+        Transaksi Terbaru
+      </div>
+      <a href="histori.html" class="btn btn-secondary btn-sm">Lihat Semua →</a>
+    </div>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>ID Transaksi</th>
+            <th>Nama Mahasiswa</th>
+            <th>Nomor DO</th>
+            <th>Paket</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Tanggal</th>
+          </tr>
+        </thead>
+        <tbody id="recentTrxBody">
+          <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--gray-400)">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Quick Links -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px">
+    <a href="stok.html" class="card" style="text-decoration:none;padding:20px 24px;display:flex;align-items:center;gap:14px;cursor:pointer">
+      <div style="font-size:28px">📦</div>
+      <div>
+        <div style="font-weight:700;color:var(--gray-800);font-size:14px">Informasi Bahan Ajar</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:2px">Kelola stok bahan ajar</div>
+      </div>
+    </a>
+    <a href="tracking.html" class="card" style="text-decoration:none;padding:20px 24px;display:flex;align-items:center;gap:14px">
+      <div style="font-size:28px">🚚</div>
+      <div>
+        <div style="font-weight:700;color:var(--gray-800);font-size:14px">Tracking Pengiriman</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:2px">Pantau status DO</div>
+      </div>
+    </a>
+    <a href="histori.html" class="card" style="text-decoration:none;padding:20px 24px;display:flex;align-items:center;gap:14px">
+      <div style="font-size:28px">🗂️</div>
+      <div>
+        <div style="font-weight:700;color:var(--gray-800);font-size:14px">Histori Transaksi</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:2px">Riwayat pemesanan</div>
+      </div>
+    </a>
+    <a href="monitoring.html" class="card" style="text-decoration:none;padding:20px 24px;display:flex;align-items:center;gap:14px">
+      <div style="font-size:28px">📊</div>
+      <div>
+        <div style="font-weight:700;color:var(--gray-800);font-size:14px">Monitoring Progress</div>
+        <div style="font-size:12px;color:var(--gray-400);margin-top:2px">Progress DO bahan ajar</div>
+      </div>
+    </a>
+  </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

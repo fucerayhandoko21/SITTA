@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA – Informasi Bahan Ajar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="stokPage">
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="dashboard.html" class="navbar-brand">
+      <div class="logo-icon">📚</div>
+      <span>Dashboard Aplikasi SITTA</span>
+    </a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="stok.html" class="nav-link active">📦 Informasi Bahan Ajar</a></li>
+      <li class="nav-item"><a href="tracking.html" class="nav-link">🚚 Tracking Pengiriman</a></li>
+      <li class="nav-item dropdown">
+        <a href="#" class="nav-link dropdown-toggle">📊 Laporan</a>
+        <div class="dropdown-menu">
+          <a href="monitoring.html">📈 Monitoring Progress DO Bahan Ajar</a>
+          <a href="rekap.html">📋 Rekap Bahan Ajar</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="histori.html" class="nav-link">🗂️ Histori Transaksi Bahan Ajar</a></li>
+    </ul>
+    <div class="navbar-right">
+      <span class="greeting-text" id="navGreeting"></span>
+      <div class="user-badge">
+        <div class="user-avatar" id="navAvatar">A</div>
+        <span id="navUserName">Pengguna</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">↩ Keluar</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="dashboard.html">Dashboard</a>
+      <span>›</span>
+      <span>Informasi Bahan Ajar</span>
+    </div>
+    <div class="page-title">📦 Informasi Bahan Ajar</div>
+    <div class="page-subtitle">Peragaan data stok bahan ajar tersedia di gudang UT</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <div class="icon">📚</div>
+        Daftar Stok Bahan Ajar
+        <span class="badge badge-blue" id="stokCount" style="margin-left:4px">...</span>
+      </div>
+      <div class="d-flex align-center gap-3 flex-wrap">
+        <div class="search-bar" style="min-width:220px">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="stokSearch" placeholder="Cari kode, nama, lokasi...">
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modalTambahStok')">
+          ＋ Tambah Baris Stok
+        </button>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th data-sort="lokasi" style="cursor:pointer">📍 Kode Lokasi ↕</th>
+            <th data-sort="kode" style="cursor:pointer">🏷️ Kode Barang ↕</th>
+            <th data-sort="nama" style="cursor:pointer">📖 Nama Barang ↕</th>
+            <th data-sort="jenis" style="cursor:pointer">📂 Jenis ↕</th>
+            <th data-sort="edisi" style="cursor:pointer">📄 Edisi ↕</th>
+            <th data-sort="stok" style="cursor:pointer">📊 Stok ↕</th>
+          </tr>
+        </thead>
+        <tbody id="stokBody">
+          <tr>
+            <td colspan="7" style="text-align:center;padding:32px;color:var(--gray-400)">
+              ⏳ Memuat data...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div style="display:flex;gap:16px;margin-top:12px;font-size:12.5px;color:var(--gray-500)">
+    <span>Keterangan stok:</span>
+    <span class="stok-ok">● Aman (>200)</span>
+    <span class="stok-low">● Terbatas (51–200)</span>
+    <span class="stok-empty">● Kritis (≤50)</span>
+  </div>
+</div>
+
+<!-- MODAL: Tambah Stok -->
+<div class="modal-overlay" id="modalTambahStok">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-header">
+      <h2 class="modal-title">➕ Tambah Baris Stok Baru</h2>
+      <button class="modal-close" onclick="closeModal('modalTambahStok')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--gray-500);margin-bottom:18px">
+        Isi data bahan ajar baru. Jika kode barang sudah ada, stok akan ditambahkan.
+      </p>
+      <form id="tambahStokForm" novalidate>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="form-group">
+            <label class="form-label">Kode Lokasi<span class="required">*</span></label>
+            <input type="text" id="inputLokasi" class="form-control" placeholder="UTMP01" style="font-family:var(--mono)">
+            <div class="form-error" data-err="inputLokasi"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kode Barang<span class="required">*</span></label>
+            <input type="text" id="inputKode" class="form-control" placeholder="EKMA4101" style="font-family:var(--mono)">
+            <div class="form-error" data-err="inputKode"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nama Barang<span class="required">*</span></label>
+          <input type="text" id="inputNama" class="form-control" placeholder="Pengantar Ekonomi Makro">
+          <div class="form-error" data-err="inputNama"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+          <div class="form-group">
+            <label class="form-label">Jenis<span class="required">*</span></label>
+            <select id="inputJenis" class="form-control">
+              <option value="BMP">BMP</option>
+              <option value="Modul">Modul</option>
+              <option value="Suplemen">Suplemen</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Edisi</label>
+            <input type="number" id="inputEdisi" class="form-control" placeholder="1" min="1" value="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Jumlah Stok<span class="required">*</span></label>
+            <input type="number" id="inputStok" class="form-control" placeholder="100" min="1">
+            <div class="form-error" data-err="inputStok"></div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modalTambahStok')">Batal</button>
+      <button class="btn btn-primary" onclick="document.getElementById('tambahStokForm').dispatchEvent(new Event('submit'))">
+        ✅ Simpan Data
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

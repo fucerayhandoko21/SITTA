@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA – Monitoring Progress DO</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="toast-container" id="toastContainer"></div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="dashboard.html" class="navbar-brand">
+      <div class="logo-icon">📚</div>
+      <span>Dashboard Aplikasi SITTA</span>
+    </a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="stok.html" class="nav-link">📦 Informasi Bahan Ajar</a></li>
+      <li class="nav-item"><a href="tracking.html" class="nav-link">🚚 Tracking Pengiriman</a></li>
+      <li class="nav-item dropdown">
+        <a href="#" class="nav-link dropdown-toggle active">📊 Laporan</a>
+        <div class="dropdown-menu">
+          <a href="monitoring.html">📈 Monitoring Progress DO Bahan Ajar</a>
+          <a href="rekap.html">📋 Rekap Bahan Ajar</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="histori.html" class="nav-link">🗂️ Histori Transaksi Bahan Ajar</a></li>
+    </ul>
+    <div class="navbar-right">
+      <span class="greeting-text" id="navGreeting"></span>
+      <div class="user-badge">
+        <div class="user-avatar" id="navAvatar">A</div>
+        <span id="navUserName">Pengguna</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">↩ Keluar</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="dashboard.html">Dashboard</a>
+      <span>›</span>
+      <span>Laporan</span>
+      <span>›</span>
+      <span>Monitoring Progress DO</span>
+    </div>
+    <div class="page-title">📈 Monitoring Progress DO Bahan Ajar</div>
+    <div class="page-subtitle">Pantau progress status Delivery Order secara keseluruhan</div>
+  </div>
+</div>
+
+<div class="main-content">
+  <!-- Progress Overview -->
+  <div class="stats-grid" style="margin-bottom:24px">
+    <div class="stat-card green">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <div class="stat-label">Selesai / Terkirim</div>
+        <div class="stat-value" id="monTerkirim">2</div>
+        <div class="stat-sub">DO berhasil diterima</div>
+      </div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-icon">🚚</div>
+      <div class="stat-info">
+        <div class="stat-label">Dalam Pengiriman</div>
+        <div class="stat-value" id="monKirim">1</div>
+        <div class="stat-sub">Sedang dikirim</div>
+      </div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-info">
+        <div class="stat-label">Diproses</div>
+        <div class="stat-value" id="monProses">2</div>
+        <div class="stat-sub">Sedang diproses gudang</div>
+      </div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-icon">🕐</div>
+      <div class="stat-info">
+        <div class="stat-label">Pending</div>
+        <div class="stat-value" id="monPending">1</div>
+        <div class="stat-sub">Menunggu konfirmasi</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DO Progress List -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title"><div class="icon">📊</div>Progress per Delivery Order</div>
+    </div>
+    <div class="card-body" id="doProgressList"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  checkAuth();
+
+  const container = document.getElementById("doProgressList");
+  const statusConfig = {
+    "Terkirim":          { pct: 100, color: "green",   label: "✅ Terkirim" },
+    "Dalam Pengiriman":  { pct: 65,  color: "blue",    label: "🚚 Dalam Pengiriman" },
+    "Diproses":          { pct: 35,  color: "",        label: "⏳ Diproses" },
+    "Pending":           { pct: 10,  color: "",        label: "🕐 Pending" },
+  };
+
+  container.innerHTML = "";
+  dataHistoriTransaksi.forEach((t, i) => {
+    const cfg = statusConfig[t.status] || { pct: 0, color: "", label: t.status };
+    container.insertAdjacentHTML("beforeend", `
+      <div style="padding:16px 0;border-bottom:1px solid var(--gray-100);animation:fadeSlideIn 0.4s ease ${i*0.08}s both" class="fade-in">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+          <div>
+            <span style="font-weight:700;font-size:14px">${t.namaMahasiswa}</span>
+            <span style="font-family:var(--mono);font-size:12px;color:var(--gray-400);margin-left:10px">${t.noDO}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="badge ${cfg.color === 'green' ? 'badge-green' : cfg.color === 'blue' ? 'badge-blue' : 'badge-yellow'}">${cfg.label}</span>
+            <span style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ut-gold)">${cfg.pct}%</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill ${cfg.color}" style="width:0" data-target="${cfg.pct}"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11.5px;color:var(--gray-400)">
+          <span>${t.paket} · ${t.jumlah} item</span>
+          <span>${formatRupiah(t.total)}</span>
+        </div>
+      </div>
+    `);
+  });
+
+  // Animate progress bars
+  setTimeout(() => {
+    document.querySelectorAll(".progress-fill[data-target]").forEach(bar => {
+      bar.style.width = bar.dataset.target + "%";
+    });
+  }, 300);
+});
+</script>
+</body>
+</html>
